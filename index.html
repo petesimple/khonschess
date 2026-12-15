@@ -33,11 +33,177 @@ body {
 }
 
 #logoImage {
+  display: block;
   max-width: 180px;
   width: 80vw;
   height: auto;
   border: 2px solid #fff;
   border-radius: 12px;
+}
+
+
+/* Match the flat black in the logo artwork, independent of the table background. */
+#logoContainer {
+  --logo-pawn-cover: #000;
+}
+
+/* The QR image uses the same element, so cover pawns only on the regular logo. */
+#logoContainer:has(> #logoImage[src="./kclogo.png"])::before,
+#logoContainer:has(> #logoImage[src="./kclogo.png"])::after {
+  content: "";
+  position: absolute;
+  top: 33.4%;
+  bottom: 50%;
+  pointer-events: none;
+  background-color: var(--logo-pawn-cover);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+#logoContainer::before {
+  left: 18.75%;
+  right: 62.5%;
+  /* Follow the gap beside the figure's left arm. */
+  clip-path: polygon(0 0, 91% 0, 91% 43%, 100% 52%, 100% 100%, 0 100%);
+}
+
+#logoContainer::after {
+  left: 61.96%;
+  right: 20.11%;
+  /* Follow the gap beside the figure's right arm. */
+  clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%, 0 51%, 5% 43%);
+}
+
+/* A side's sprite disappears when its last pawn is off the board. */
+body:has(#chessboard img[src$="/white-p.png"]) #logoContainer::before {
+  background-image: var(--logo-white-pawn, none);
+}
+
+body:has(#chessboard img[src$="/black-p.png"]) #logoContainer::after {
+  background-image: var(--logo-black-pawn, none);
+}
+
+/* Keep these sprite paths in sync with the Pieces menu. */
+body:has(#themeSelect option[value="classic"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/classic/white-p.png");
+  --logo-black-pawn: url("./pieces/classic/black-p.png");
+}
+
+body:has(#themeSelect option[value="kc16"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/kc16/white-p.png");
+  --logo-black-pawn: url("./pieces/kc16/black-p.png");
+}
+
+body:has(#themeSelect option[value="comp3"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/comp3/white-p.png");
+  --logo-black-pawn: url("./pieces/comp3/black-p.png");
+}
+
+body:has(#themeSelect option[value="comp2"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/comp2/white-p.png");
+  --logo-black-pawn: url("./pieces/comp2/black-p.png");
+}
+
+body:has(#themeSelect option[value="comp"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/comp/white-p.png");
+  --logo-black-pawn: url("./pieces/comp/black-p.png");
+}
+
+body:has(#themeSelect option[value="poison"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/poison/white-p.png");
+  --logo-black-pawn: url("./pieces/poison/black-p.png");
+}
+
+body:has(#themeSelect option[value="renfest"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/renfest/white-p.png");
+  --logo-black-pawn: url("./pieces/renfest/black-p.png");
+}
+
+body:has(#themeSelect option[value="celticxmas"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/celticxmas/white-p.png");
+  --logo-black-pawn: url("./pieces/celticxmas/black-p.png");
+}
+
+body:has(#themeSelect option[value="firefly"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/firefly/white-p.png");
+  --logo-black-pawn: url("./pieces/firefly/black-p.png");
+}
+
+body:has(#themeSelect option[value="starwars"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/starwars/white-p.png");
+  --logo-black-pawn: url("./pieces/starwars/black-p.png");
+}
+
+body:has(#themeSelect option[value="startrek"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/startrek/white-p.png");
+  --logo-black-pawn: url("./pieces/startrek/black-p.png");
+}
+
+body:has(#themeSelect option[value="lowerdecks"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/lowerdecks/white-p.png");
+  --logo-black-pawn: url("./pieces/lowerdecks/black-p.png");
+}
+
+body:has(#themeSelect option[value="orville"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/orville/white-p.png");
+  --logo-black-pawn: url("./pieces/orville/black-p.png");
+}
+
+body:has(#themeSelect option[value="300"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/300/white-p.png");
+  --logo-black-pawn: url("./pieces/300/black-p.png");
+}
+
+body:has(#themeSelect option[value="crazy"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/crazy/white-p.png");
+  --logo-black-pawn: url("./pieces/crazy/black-p.png");
+}
+
+body:has(#themeSelect option[value="elissa"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/elissa/white-p.png");
+  --logo-black-pawn: url("./pieces/elissa/black-p.png");
+}
+
+body:has(#themeSelect option[value="catsvscomputers"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/catsvscomputers/white-p.png");
+  --logo-black-pawn: url("./pieces/catsvscomputers/black-p.png");
+}
+
+body:has(#themeSelect option[value="deathandtaxes"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/deathandtaxes/white-p.png");
+  --logo-black-pawn: url("./pieces/deathandtaxes/black-p.png");
+}
+
+body:has(#themeSelect option[value="dracula"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/dracula/white-p.png");
+  --logo-black-pawn: url("./pieces/dracula/black-p.png");
+}
+
+body:has(#themeSelect option[value="SamvsVik"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/SamvsVik/white-p.png");
+  --logo-black-pawn: url("./pieces/SamvsVik/black-p.png");
+}
+
+body:has(#themeSelect option[value="Dinos"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/Dinos/white-p.png");
+  --logo-black-pawn: url("./pieces/Dinos/black-p.png");
+}
+
+body:has(#themeSelect option[value="odetoilet"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/odetoilet/white-p.png");
+  --logo-black-pawn: url("./pieces/odetoilet/black-p.png");
+}
+
+body:has(#themeSelect option[value="wackydino"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/wackydino/white-p.png");
+  --logo-black-pawn: url("./pieces/wackydino/black-p.png");
+}
+
+body:has(#themeSelect option[value="SFIFF"]:checked) #logoContainer {
+  --logo-white-pawn: url("./pieces/SFIFF/white-p.png");
+  --logo-black-pawn: url("./pieces/SFIFF/black-p.png");
 }
 
 #qrOverlay {
