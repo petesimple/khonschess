@@ -42,6 +42,39 @@ body {
 }
 
 
+.logo-holiday-sash {
+  display: none;
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+#logoImage[src="./kclogo.png"] + .logo-holiday-sash {
+  display: block;
+}
+
+.logo-holiday-sash > span {
+  position: absolute;
+  top: 23px;
+  left: -46px;
+  width: 160px;
+  height: 21px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  transform: rotate(-45deg);
+  border-block: 1px solid #ffffff50;
+  background: linear-gradient(#c91c31, #a51024);
+  box-shadow: 0 2px 4px #0007;
+  color: #fff;
+  font: 800 10px/1 system-ui, sans-serif;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+}
+
 /* Match the flat black in the logo artwork, independent of the table background. */
 #logoContainer {
   --logo-pawn-cover: #000;
@@ -1195,6 +1228,10 @@ body:has(#themeSelect option[value="SFIFF"]:checked) #logoContainer {
         alt="Khon's Chess logo"
         class="logo"
       >
+
+      <span class="logo-holiday-sash">
+        <span>Happy Holidays</span>
+      </span>
 
       <div
         id="qrOverlay"
