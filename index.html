@@ -25,6 +25,36 @@ body {
   min-height: 100vh;
 }
 
+/* Keep the falling snow behind the board, logo, and controls. */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-table-background="holiday-snow"] {
+    isolation: isolate;
+  }
+
+  body[data-table-background="holiday-snow"]::before {
+    content: "";
+    position: fixed;
+    inset: -180px -14px 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 16% 19%, #fff 0 2px, #e8f7ff80 2.5px, transparent 4px),
+      radial-gradient(circle at 72% 33%, #fff 0 1.5px, #e8f7ff80 2px, transparent 3.5px),
+      radial-gradient(circle at 38% 62%, #e8f7ffe6 0 2.5px, transparent 4.5px),
+      radial-gradient(circle at 87% 88%, #e8f7ffd9 0 1.5px, transparent 3px),
+      radial-gradient(circle at 59% 94%, #fff 0 1px, transparent 2.5px);
+    background-size: 173px 180px;
+    animation: holiday-snowfall 14s linear infinite;
+  }
+
+  @keyframes holiday-snowfall {
+    from { transform: translateY(0); }
+    33% { transform: translate(10px, 59.4px); }
+    67% { transform: translate(-9px, 120.6px); }
+    to { transform: translateY(180px); }
+  }
+}
+
 .logo-wrapper {
   display: flex;
   flex-direction: column;
@@ -1927,6 +1957,10 @@ body:has(#themeSelect option[value="SFIFF"]:checked) #logoContainer {
         Starfield
       </option>
 
+      <option value="holiday-snow" selected>
+        Holiday Snow
+      </option>
+
       <option value="custom">
         Custom Color
       </option>
@@ -1967,14 +2001,14 @@ body:has(#themeSelect option[value="SFIFF"]:checked) #logoContainer {
     id="tableBackgroundPreview"
     class="table-background-preview"
     role="img"
-    aria-label="Black table background preview"
+    aria-label="Holiday Snow table background preview"
   ></div>
 
   <p
     id="tableBackgroundHelp"
     class="table-background-help"
   >
-    Black is the default background.
+    Holiday Snow is the default background.
   </p>
 </div>
         
@@ -2416,8 +2450,9 @@ let taflPositionHistory = [];
 const taflDirections = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
 let boardThemeKey = 'classic';
-let tableBackgroundPreference = 'black';
-let activeTableBackgroundKey = 'black';
+const DEFAULT_TABLE_BACKGROUND = 'holiday-snow';
+let tableBackgroundPreference = DEFAULT_TABLE_BACKGROUND;
+let activeTableBackgroundKey = DEFAULT_TABLE_BACKGROUND;
 let customTableBackgroundColor = '#1A1A1A';
 
 let customBoardColors = {
@@ -2617,6 +2652,15 @@ const TABLE_BACKGROUNDS = {
       'radial-gradient(circle, rgba(255,255,255,0.9) 0 1px, transparent 1.5px), radial-gradient(circle, rgba(130,205,255,0.7) 0 1px, transparent 1.5px), linear-gradient(#070B22, #010208)',
     size: '61px 61px, 97px 97px, auto',
     position: '7px 11px, 31px 43px, center top'
+  },
+
+  'holiday-snow': {
+    name: 'Holiday Snow',
+    color: '#0C1C30',
+    image:
+      'radial-gradient(circle at 24% 42%, #eef8ffd9 0 1.5px, transparent 3px), radial-gradient(circle at 78% 64%, #d9edff99 0 1px, transparent 2.5px), linear-gradient(165deg, #183D58, #0C1C30 55%, #070F1C)',
+    size: '109px 119px, 79px 91px, auto',
+    position: '13px 5px, 41px 33px, center top'
   },
 
   custom: {
@@ -8598,11 +8642,9 @@ function applyTableBackground(
     'random'
   ) {
     activeTableBackgroundKey =
-      TABLE_BACKGROUNDS[
-        tableBackgroundPreference
-      ]
+      Object.hasOwn(TABLE_BACKGROUNDS, tableBackgroundPreference)
         ? tableBackgroundPreference
-        : 'black';
+        : DEFAULT_TABLE_BACKGROUND;
   }
 
   const background =
@@ -8617,8 +8659,10 @@ function applyTableBackground(
           TABLE_BACKGROUNDS[
             activeTableBackgroundKey
           ] ||
-          TABLE_BACKGROUNDS.black
+          TABLE_BACKGROUNDS[DEFAULT_TABLE_BACKGROUND]
         );
+
+  document.body.dataset.tableBackground = activeTableBackgroundKey;
 
   document.body.style
     .backgroundColor =
@@ -8745,11 +8789,9 @@ function loadTableBackgroundSetting() {
 
   tableBackgroundPreference =
     saved === 'random' ||
-    Boolean(
-      TABLE_BACKGROUNDS[saved]
-    )
+    Object.hasOwn(TABLE_BACKGROUNDS, saved)
       ? saved
-      : 'black';
+      : DEFAULT_TABLE_BACKGROUND;
 
   applyTableBackground(true);
 }
