@@ -105,6 +105,39 @@ body {
   white-space: nowrap;
 }
 
+.logo-holiday-scarf {
+  display: none;
+  position: absolute;
+  top: 25.8%;
+  left: 44.6%;
+  width: 12.5%;
+  height: 12%;
+  pointer-events: none;
+  background-color: #570e1b;
+  /* Stepped edges follow the jaw and form a short tail over the overalls. */
+  clip-path: polygon(
+    0 0, 16% 0, 16% 9%, 26% 9%, 26% 18%, 34% 18%, 34% 25%,
+    64% 25%, 64% 18%, 74% 18%, 74% 9%, 84% 9%, 84% 0, 92% 0,
+    92% 9%, 100% 9%, 100% 34%, 91% 34%, 91% 82%, 100% 82%, 100% 100%,
+    66% 100%, 66% 91%, 57% 91%, 57% 51%, 26% 51%, 26% 43%,
+    9% 43%, 9% 34%, 0 34%
+  );
+}
+
+#logoImage[src="./kclogo.png"] ~ .logo-holiday-scarf {
+  display: block;
+}
+
+.logo-holiday-scarf::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  clip-path: inherit;
+  background:
+    linear-gradient(90deg, transparent 68%, #8b122744 68% 79%, transparent 79%),
+    linear-gradient(#e73b48 0 35%, #c51c31 35% 83%, #f25661 83% 92%, #aa172c 92%);
+}
+
 /* Match the flat black in the logo artwork, independent of the table background. */
 #logoContainer {
   --logo-background: #000;
@@ -1266,6 +1299,8 @@ body:has(#themeSelect option[value="SFIFF"]:checked) #logoContainer {
       <span class="logo-holiday-sash">
         <span>Happy Holidays</span>
       </span>
+
+      <span class="logo-holiday-scarf" aria-hidden="true"></span>
 
       <div
         id="qrOverlay"
