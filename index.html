@@ -107,7 +107,11 @@ body {
 
 /* Match the flat black in the logo artwork, independent of the table background. */
 #logoContainer {
-  --logo-pawn-cover: #000;
+  --logo-background: #000;
+}
+
+#logoImage[src="./kclogo.png"] {
+  background-color: var(--logo-background);
 }
 
 /* The QR image uses the same element, so cover pawns only on the regular logo. */
@@ -118,7 +122,7 @@ body {
   top: 33.4%;
   bottom: 50%;
   pointer-events: none;
-  background-color: var(--logo-pawn-cover);
+  background-color: var(--logo-background);
   background-position: center bottom;
   background-repeat: no-repeat;
   background-size: contain;
